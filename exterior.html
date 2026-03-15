@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prison Exterior 3D</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body style="margin: 0; overflow: hidden; background: #222;">
+    <script>
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // Lighting
+        const light = new THREE.DirectionalLight(0xffffff, 1);
+        light.position.set(5, 10, 7.5);
+        scene.add(light);
+        scene.add(new THREE.AmbientLight(0x404040));
+
+        // Ground (Asphalt)
+        const ground = new THREE.Mesh(new THREE.PlaneGeometry(50, 50), new THREE.MeshPhongMaterial({color: 0x333333}));
+        ground.rotation.x = -Math.PI / 2;
+        scene.add(ground);
+
+        // Main Building (Concrete Block)
+        const building = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 15), new THREE.MeshPhongMaterial({color: 0x888888}));
+        building.position.y = 3;
+        scene.add(building);
+
+        // Watchtower
+        const tower = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.2, 8, 8), new THREE.MeshPhongMaterial({color: 0x666666}));
+        tower.position.set(7, 4, 9);
+        scene.add(tower);
+        const towerTop = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.5, 2.5), new THREE.MeshPhongMaterial({color: 0x444444}));
+        towerTop.position.set(7, 8.5, 9);
+        scene.add(towerTop);
+
+        // Fence (Simple wireframe representation)
+        const fenceGeo = new THREE.BoxGeometry(20, 3, 0.1);
+        const fenceMat = new THREE.MeshPhongMaterial({color: 0xaaaaaa, wireframe: true});
+        const fence = new THREE.Mesh(fenceGeo, fenceMat);
+        fence.position.set(0, 1.5, 12);
+        scene.add(fence);
+
+        camera.position.set(15, 10, 20);
+        camera.lookAt(0, 2, 0);
+
+        function animate() {
+            requestAnimationFrame(animate);
+            scene.rotation.y += 0.005; // Slow rotation to see the model
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>
